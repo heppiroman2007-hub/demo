@@ -48,12 +48,24 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
 .bar.sc .logo{color:#fff}
 .logo{font:400 24px Ora,serif;text-decoration:none;color:#fff}
 .logo b{font-weight:400;color:var(--oak2)}
+.bar .ct{height:42px;padding:0 20px;border:0;border-radius:999px;background:#f6f2eaee;color:var(--ink);font:700 14.5px Man,sans-serif;cursor:pointer}
+.bar .ct:active{transform:scale(.96)}
 .bar .wa{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;border-radius:999px;background:#f6f2eaee;color:var(--ink);font:700 14px Man,sans-serif;text-decoration:none;transition:background .3s,color .3s}
 .bar.sc .wa{background:var(--linen);color:var(--ink)}
 .bar__r{display:flex;align-items:center;gap:8px}
 .bar .tel{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:42px;height:42px;border-radius:999px;background:#f6f2eaee;color:var(--ink);font:700 14px Man,sans-serif;text-decoration:none;white-space:nowrap;transition:background .3s,color .3s}
 .bar .tel span{display:none}
 .bar.sc .tel{background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e}
+.bar .wa{cursor:pointer;border:0}
+.bar .wa .ics{display:inline-flex}
+.bar .wa .ics svg+svg{margin-left:-5px}
+.bar__r{display:none}
+@media (min-width:900px){
+  .bar .ct{display:none}
+  .bar__r{display:flex}
+  .bar .tel{width:auto;padding:0 16px 0 14px}
+  .bar .tel span{display:inline}
+}
 /* первый экран: ролик-таймлапс (не трогать — Роман утвердил) */
 .hero{position:relative;height:var(--hh);min-height:560px;background:var(--dark);color:#fff;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -72,10 +84,6 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
 
 /* ===== Доработки под Никиту (01.12): ЦА 35–55, квартиры/дома/коммерция, WhatsApp + MAX, без Telegram ===== */
 .max-ic{width:20px;height:20px;flex:none}
-/* шапка: «Написать» открывает выбор WhatsApp / MAX */
-.bar .wa{cursor:pointer;border:0}
-.bar .wa .ics{display:inline-flex}
-.bar .wa .ics svg+svg{margin-left:-5px}
 /* первый экран: что делаем и где — сразу, до заголовка; под кнопками — «ответим за час» */
 .hero__kick{font:700 12.5px/1.3 Man,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#f1e6d3;margin-bottom:14px;text-shadow:0 1px 12px #000a}
 .hero__note{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14.5px;color:#e9e2d6;text-shadow:0 1px 10px #000a}
@@ -89,7 +97,7 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
 /* калькулятор: графит, засечки, тонкие линии — без белых плашек и жирных цифр */
 .price{padding:92px 0 72px;background:var(--graph);color:#efebe4}
 .calc{max-width:560px;text-align:center}
-.calc__h em{color:var(--gold)}
+.calc__h em{display:block;color:var(--gold)}
 .calc__card{margin-top:30px}
 .calc__t{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #ffffff1f}
 .calc__t button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:6px 0 16px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#8f897f;cursor:pointer;transition:color .25s,border-color .25s}
@@ -142,9 +150,6 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
 .vs__btn{width:min(100%,420px);margin-top:30px;background:var(--ink)}
 @media (min-width:900px){
   .vs h2 em{display:inline}
-  .vs__l li{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;text-align:left}
-  .vs__bad{text-align:right}
-  .vs__good{margin:0}
 }
 
 /* чтобы было понятно, что карусель листается */
@@ -159,6 +164,10 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
   .drum .dr__arr--p{left:12px}.drum .dr__arr--n{right:12px}
 }
 @media (prefers-reduced-motion:reduce){.dr__hint svg{animation:none}}
+
+.sh .sh__more{display:none}
+.sh.all .sh__more{display:flex}
+.sh__p{max-height:100%;overflow-y:auto}
 
 /* что делаем: тёплый бетон, сетка 2×3 тонкими линиями */
 .do{background:#d3cdc3;text-align:center}
@@ -371,8 +380,6 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
   .hero .acts .btn{flex:0 0 auto}
   .hero__note{grid-row:3;grid-column:2;justify-content:flex-end;margin-top:4px}
   .stages{grid-row:4;grid-column:1/-1;margin:30px 0 0;gap:10px}
-  .bar .tel{width:auto;padding:0 16px 0 14px}
-  .bar .tel span{display:inline}
   .strip{display:none}
   .viewer{display:grid;gap:22px;margin-top:40px}
   .tv{width:max(100%,calc(max(var(--hh),600px) * 1.7902));aspect-ratio:1024/572;--u:.5cqw}
@@ -405,6 +412,7 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
 
 <header class="bar" id="bar">
   <a class="logo" href="#top">РемонтСтрой</a>
+  <button class="ct" type="button" id="ctBtn" aria-haspopup="dialog">Контакты</button>
   <div class="bar__r">
   <a class="tel" href="tel:+79514444462" aria-label="Позвонить: +7 951 444-44-62"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>+7 951 444-44-62</span></a>
   <button class="wa" type="button" data-sheet><span class="ics"><svg class="ic"><use href="#i-wa"/></svg><svg class="ic"><use href="#i-max"/></svg></span>Написать</button>
@@ -470,7 +478,7 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
 
 <section class="sec vs" id="vs">
   <div class="wrap vs__in">
-    <h2 class="sec__h">Знакомо? <em>У нас иначе</em></h2>
+    <h2 class="sec__h">Знакомо? <em>У нас иначе.</em></h2>
     <ul class="vs__l">
       <li><p class="vs__bad"><span class="vs__sr">Бывает: </span>Смета растёт на ходу</p><p class="vs__good"><span class="vs__sr">У нас: </span>Цена записана в договоре</p></li>
       <li><p class="vs__bad"><span class="vs__sr">Бывает: </span>Всё на словах, спросить не с кого</p><p class="vs__good"><span class="vs__sr">У нас: </span>Договор и гарантия</p></li>
@@ -587,6 +595,8 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
       <a class="sh__a" id="shWa" data-wa href="https://wa.me/79514455554" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><div><b>WhatsApp</b><span>Откроется чат с нами</span></div></a>
       <button class="sh__a" id="shMax" type="button"><svg><use href="#i-max"/></svg><div><b>MAX</b><span id="shMaxS">Скопируем номер для поиска</span></div></button>
       <a class="sh__a" href="tel:+79514444462"><svg style="color:var(--ink)"><use href="#i-tel"/></svg><div><b>Позвонить</b><span>+7 951 444-44-62</span></div></a>
+      <a class="sh__a sh__more" href="tel:+73512702888"><svg style="color:var(--ink)"><use href="#i-tel"/></svg><div><b>Городской</b><span>+7 (351) 270-28-88</span></div></a>
+      <a class="sh__a sh__more" href="https://2gis.ru/chelyabinsk/firm/70000001063855588" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--oak)"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg><div><b>2ГИС</b><span>Адрес на карте и отзывы</span></div></a>
     </div>
     <button class="sh__x" id="shX" type="button">Закрыть</button>
   </div>
@@ -621,16 +631,18 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
 
   const sh = $("#sh");
   let back = null;
-  const sheet = (on, m) => {
+  const sheet = (on, m, all) => {
     if (on){ back = document.activeElement; msg = m || HELLO; $("#shWa").href = wa(msg);
-      $("#shT").textContent = "Обсудить проект";
-      $("#shS").textContent = "Позвоните или напишите. Отвечаем в течение часа";
+      sh.classList.toggle("all", !!all);
+      $("#shT").textContent = all ? "Контакты" : "Обсудить проект";
+      $("#shS").textContent = all ? "Кирова, 19 · ежедневно с 10 до 18" : "Позвоните или напишите. Отвечаем в течение часа";
       $("#shMaxS").textContent = MAX_LINK ? "Откроется чат с нами" : (m ? "Скопируем расчёт и покажем номер" : "Скопируем номер для поиска"); }
     sh.classList.toggle("open", on); sh.inert = !on;
     if (on) $("#shWa").focus({ preventScroll: true }); else if (back) back.focus({ preventScroll: true });
   };
   document.querySelectorAll("[data-sheet]").forEach(b => b.addEventListener("click", () => sheet(true)));
   document.querySelectorAll("a[data-max]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); msg = HELLO; openMax(); }));
+  $("#ctBtn").addEventListener("click", () => sheet(true, "", true));
   $("#shMax").addEventListener("click", openMax);
   $("#shX").addEventListener("click", () => sheet(false));
   sh.addEventListener("click", e => { if (e.target === sh) sheet(false); });
@@ -694,7 +706,7 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
   const IM = [];
   const STEPS = [["Замер", "Приезжаем бесплатно и считаем на месте"], ["Смета", "Цена фиксируется в договоре"],
     ["Черновая", "Демонтаж, электрика, сантехника, стяжка, штукатурка"], ["Чистовая", "Плитка, покраска, потолки, пол, двери"],
-    ["Ключи", "Обычно через 1–2 месяца. Сдаём по акту, гарантия 2 года"]];
+    ["Ключи", "Обычно через 1–2 месяца. Сдаём работу, гарантия по договору"]];
   const bars = [...document.querySelectorAll(".steps__bar i")], stT = $("#stT"), stD = $("#stD"), hint = $("#stHint");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
