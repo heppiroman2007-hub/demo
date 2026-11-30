@@ -454,9 +454,9 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
       <p class="calc__d" id="cD">Покраска, ламинат, натяжной потолок</p>
       <label class="calc__a" for="cA"><span>Площадь: двигайте кружок →</span><output id="cV">10 м²</output></label>
       <input type="range" id="cA" min="10" max="250" step="1" value="10">
-      <p class="calc__sum" aria-live="polite"><span>Ориентировочно</span><b id="cS">от 60 000 ₽</b></p>
+      <p class="calc__sum" aria-live="polite"><span>Работа, ориентировочно</span><b id="cS">от 60 000 ₽</b></p>
       <button class="btn calc__btn" type="button" id="cGo">Получить точную смету</button>
-      <p class="calc__n">Замер бесплатный. Точная цена фиксируется в договоре.</p>
+      <p class="calc__n">Цена за работу, материалы считаются отдельно. Замер бесплатный, точная цена фиксируется в договоре.</p>
     </div>
   </div>
 </section>
@@ -857,7 +857,7 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
   };
   cT.forEach(b => b.addEventListener("click", () => { cT.forEach(x => x.setAttribute("aria-pressed", String(x === b))); calc(); }));
   cA.addEventListener("input", calc);
-  $("#cGo").addEventListener("click", () => { goal("calc"); sheet(true, `Здравствуйте! Хочу обсудить ремонт.\nВид: ${cur().dataset.n}\nПлощадь: ${cA.value} м²\nНа сайте посчиталось: ${$("#cS").textContent}`); });
+  $("#cGo").addEventListener("click", () => { goal("calc"); sheet(true, `Здравствуйте! Хочу обсудить ремонт.\nВид: ${cur().dataset.n}\nПлощадь: ${cA.value} м²\nНа сайте посчиталось за работу, без материалов: ${$("#cS").textContent}`); });
   calc();
 })();
 </script>
