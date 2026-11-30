@@ -150,6 +150,10 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
 .vs__btn{width:min(100%,420px);margin-top:30px;background:var(--ink)}
 @media (min-width:900px){
   .vs h2 em{display:inline}
+  /* две колонки: крестики и галочки стоят строго друг под другом, весь блок по центру */
+  .vs__l{width:max-content;margin-inline:auto}
+  .vs__l li{display:grid;grid-template-columns:290px 410px;column-gap:56px;align-items:center;padding:20px 24px;text-align:left}
+  .vs__good{margin:0;white-space:nowrap}
 }
 
 /* чтобы было понятно, что карусель листается */
