@@ -301,7 +301,7 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
 .fork__r small{font:500 14px Man,sans-serif;color:var(--muted);margin-left:2px}
 .works__btn{margin-top:28px;width:100%}
 .works__note{margin-top:12px;font-size:12.5px;color:var(--muted);text-align:center}
-/* три гарантии под кнопкой: замер, фиксированная цена, гарантия 2 года */
+/* три гарантии под кнопкой: замер, фиксированная цена, гарантия */
 .assure{list-style:none;display:flex;flex-direction:column;gap:10px;margin:22px auto 0;width:max-content;max-width:100%}
 .assure li{display:flex;align-items:center;gap:10px;font-size:15px;color:#e6dfd2}
 .assure li b{color:#fff;font-weight:700}
@@ -632,7 +632,7 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
   const WA = "79514455554";
   const MAX_LINK = "https://max.ru/u/f9LHodD0cOLGxLjB4vwWjsWbHps9UyoOJzcBZ1vqaRg1ku13p-3nNGuFUL8";          // ссылка на профиль MAX (https://max.ru/u/...), пока пусто — копируем номер
   const MAX_PHONE = "+7 951 445-55-54";
-  const METRIKA = 0;               // номер счётчика Яндекс Метрики: цели calc, wa, max, call
+  const METRIKA = 114836723;               // номер счётчика Яндекс Метрики: цели calc, wa, max, call
   const HELLO = "Здравствуйте! Хочу узнать про ремонт.";
   if (METRIKA){ (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym"); ym(METRIKA,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true}); }
   try { if (!localStorage.getItem("ckOk")) $("#ck").classList.add("on"); } catch (e) { $("#ck").classList.add("on"); }
@@ -734,7 +734,7 @@ em{font-family:Cor,Georgia,serif;font-style:italic;font-weight:500;letter-spacin
   const IM = [];
   const STEPS = [["Замер", "Приезжаем бесплатно и считаем на месте"], ["Смета", "Цена фиксируется в договоре"],
     ["Черновая", "Демонтаж, электрика, сантехника, стяжка, штукатурка"], ["Чистовая", "Плитка, покраска, потолки, пол, двери"],
-    ["Ключи", "Обычно через 1–2 месяца. Сдаём работу, гарантия по договору"]];
+    ["Ключи", "Обычно через 1–2 месяца. Сдаём работу, гарантия 1 год по договору"]];
   const bars = [...document.querySelectorAll(".steps__bar i")], stT = $("#stT"), stD = $("#stD"), hint = $("#stHint");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
